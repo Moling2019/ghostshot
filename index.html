@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090917">
+<title>幽灵弹射 · Ghostshot</title>
+<link rel="stylesheet" href="./game.css">
+</head>
+<body>
+<div id="probe" aria-hidden="true"></div>
+<div id="startup" role="status" style="background:#090917;color:#e5e5ff;text-align:center;font-family:sans-serif;padding:60px 12px">
+  <h1>幽灵弹射 · Ghostshot</h1>
+  <p>瞄准怪物，反弹冲刺。与上一次的轨迹交叉，触发爆炸。</p>
+  <p>Aim through monsters. Cross your previous path to trigger a blast.</p>
+  <p id="loading">正在进入地牢… · Loading the crypt…</p>
+  <button id="retry" hidden>重试 · Retry</button>
+  <noscript>需要开启 JavaScript 才能游玩。Enable JavaScript to play.</noscript>
+</div>
+<main id="app" hidden>
+<header>
+ <div class="brand" aria-label="Ghostshot"><span id="logo"></span><div id="brandtext">幽灵弹射</div></div>
+ <div class="progress"><div id="chamber">第 01 关</div><div id="map"></div></div>
+ <nav><button class="tool" id="rewind" hidden aria-label="回溯"></button><button class="tool" id="help" aria-label="玩法"></button><button class="tool" id="sound" aria-label="音效"></button><button class="tool" id="pause" aria-label="暂停"></button></nav>
+<button id="curse" aria-label="回合诅咒"></button>
+</header>
+<div id="arena"><canvas id="board" role="img" aria-label="拖动瞄准，松手冲刺。"></canvas></div>
+<footer>
+ <div class="stats"><div id="life"></div><div class="money"><i id="gold"></i><span id="wallet"></span></div></div>
+ <div class="guide"><div class="primary"><i id="mouse"></i><span id="hint"></span></div><div id="tip"></div></div>
+ <div class="pad" id="pad">
+   <button id="ccw" aria-label="逆时针微调">↶</button>
+   <button id="go" class="action">冲刺</button>
+   <button id="cw" aria-label="顺时针微调">↷</button>
+ </div>
+ <button id="power" class="skill"><i id="gem"></i><span class="powertext"><span id="powername">灵魂爆发</span><span id="meter"></span></span><kbd>SPACE</kbd></button>
+</footer>
+</main>
+<div id="cover" hidden><section id="dialog" role="dialog" aria-modal="true" aria-labelledby="title"></section></div>
+<div id="toast" hidden role="status"></div>
+<div id="announcer" aria-live="polite"></div>
+<script src="./host.js"></script>
+<script src="./art.js"></script>
+<script src="./world.js"></script>
+<script src="./game.js"></script>
+</body></html>
